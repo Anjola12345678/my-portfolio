@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+@import "aos/dist/aos.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Sora", ui-sans-serif, sans-serif;
+  --font-body: "Inter", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-ink: #0F172A;
+  --color-ink-soft: #475569;
+  --color-paper: #FFFFFF;
+  --color-paper-soft: #F6F7FB;
+  --color-line: #E4E7EF;
+
+  --color-primary: #4338CA;
+  --color-primary-light: #6366F1;
+  --color-teal: #0D9488;
+  --color-amber: #F59E0B;
+  --color-coral: #F0653A;
+
+  --color-code-bg: #0B1220;
+}
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+  --color-ink: #F1F5F9;
+  --color-ink-soft: #94A3B8;
+  --color-paper: #0B1220;
+  --color-paper-soft: #111A2E;
+  --color-line: #1F2A44;
+
+  --color-primary: #818CF8;
+  --color-primary-light: #A5B4FC;
+  --color-teal: #2DD4BF;
+  --color-amber: #FBBF24;
+  --color-coral: #FB923C;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  transition: background-color 300ms ease, color 300ms ease;
+}
+
+::selection {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+section,
+header,
+footer,
+nav {
+  transition: background-color 300ms ease, border-color 300ms ease, color 300ms ease;
+}
+
+/* subtle grid backdrop used behind hero + section dividers */
+.grid-veil {
+  background-image:
+    linear-gradient(to right, var(--color-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.text-gradient {
+  background-image: linear-gradient(90deg, var(--color-primary) 0%, var(--color-teal) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
