@@ -29,7 +29,7 @@ export const profile = {
 
 
 export const stats = [
-  { label: "Yearss of professional experience", value: "1+" },
+  { label: "Years of professional experience", value: "1+" },
   { label: "Projects shipped", value: "2" },
   { label: "Certifications earned", value: "4" },
 ];
